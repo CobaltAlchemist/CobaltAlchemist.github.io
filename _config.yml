@@ -4,6 +4,11 @@ description: Software and machine learning engineer working on AI-driven systems
 tagline: Software & ML Engineer
 url: https://www.cobaltalchemist.com
 author: Corey Senger
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/social-card.png
 plugins:
   - jekyll-seo-tag
   - jekyll-feed
