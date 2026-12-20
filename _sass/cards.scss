@@ -9,7 +9,8 @@
 
 .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(384px, 1fr));
+    // Columns are at least 384px wide, but may shrink to fit a narrower container.
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(384px, 100%)"}, 1fr));
 }
 
 .card {

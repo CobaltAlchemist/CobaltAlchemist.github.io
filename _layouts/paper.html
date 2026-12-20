@@ -9,10 +9,10 @@ layout: default
 <h1>{{ page.title }}</h1>
 <span class="meta">
   {{ page.date | date_to_string }}
-  <a href="{{page.preprint}}">Preprint</a>
-  <a href="{{page.print}}">Print</a>
-  <a href="{{page.code}}">Code</a>
-  <a href="#" onclick="copyBibtex('{{page.bibtex | strip_newlines | escape}}'); return false;">Bibtex</a>
+  {% if page.preprint %}<a href="{{ page.preprint }}">Preprint</a>{% endif %}
+  {% if page.print %}<a href="{{ page.print }}">Print</a>{% endif %}
+  {% if page.code %}<a href="{{ page.code }}">Code</a>{% endif %}
+  {% if page.bibtex %}<a href="#" onclick="copyBibtex('{{page.bibtex | strip_newlines | escape}}'); return false;">Bibtex</a>{% endif %}
 </span>
 
 <div class="posts">

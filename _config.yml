@@ -1,5 +1,12 @@
 name: Corey Senger
 title: Corey Senger
+description: Software and machine learning engineer working on AI-driven systems, robotics, and computational imaging.
+tagline: Software & ML Engineer
+url: https://www.cobaltalchemist.com
+author: Corey Senger
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
 markdown: kramdown
 collections_dir: collections
 collections:

@@ -1,6 +1,6 @@
 ---
 layout: subpage
-title: Cirriculum Vitae
+title: Curriculum Vitae
 ---
 
 PhD student specializing in AI and Machine Learning, experienced in software engineering, data-driven solutions, and academic research. Passionate about deep learning, reinforcement learning, and developing impactful real-world applications.
