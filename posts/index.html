@@ -2,18 +2,12 @@
 layout: subpage
 title: Posts
 ---
-	<div class="cards col">
-		{% for post in site.posts %}
-		<a class="card post-card" href="{{ post.url }}">
-			<div class="row">
-				<div class="col" style="flex: 1;">
-					<h4>{{ post.title }}</h4>
-					<span>{{ post.date | date_to_string }}</span>
-				</div>
-				<div class="card-extension" style="flex: 4;">
-					<p>{{ post.excerpt }}</p>
-				</div>
-			</div>
-		</a>
-		{% endfor %}
-	</div>
+<div class="post-list">
+	{% for post in site.posts %}
+	<a class="card post-row" href="{{ post.url }}">
+		<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
+		<h3>{{ post.title }}</h3>
+		<p>{{ post.excerpt | strip_html | strip }}</p>
+	</a>
+	{% endfor %}
+</div>

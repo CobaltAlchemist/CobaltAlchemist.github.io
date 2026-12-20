@@ -6,15 +6,15 @@ layout: default
     navigator.clipboard.writeText(text).then(() => alert("Copied to clipboard!"));
   }
 </script>
-<h1>{{ page.title }}</h1>
-<span class="meta">
+<article class="prose">
+<h1 class="page-title">{{ page.title }}</h1>
+<p class="meta">
   {{ page.date | date_to_string }}
   {% if page.preprint %}<a href="{{ page.preprint }}">Preprint</a>{% endif %}
   {% if page.print %}<a href="{{ page.print }}">Print</a>{% endif %}
   {% if page.code %}<a href="{{ page.code }}">Code</a>{% endif %}
   {% if page.bibtex %}<a href="#" onclick="copyBibtex('{{page.bibtex | strip_newlines | escape}}'); return false;">Bibtex</a>{% endif %}
-</span>
+</p>
 
-<div class="posts">
-  {{ content }}
-</div>
+{{ content }}
+</article>

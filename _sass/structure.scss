@@ -1,43 +1,82 @@
-.row {
+// Home page hero: photo beside the introduction.
+.hero {
     display: flex;
-    justify-content: center;
-    justify-items: center;
     align-items: center;
-    width: 100%;
-    gap: 1rem;
-    flex: 1;
-}
+    gap: 2.5rem;
+    // Pull up to meet the header band, and continue it.
+    margin: -2.5rem 0 2.5rem;
+    padding: 3rem 0 3.5rem;
+    color: var(--on-band);
+    border-image: linear-gradient(180deg, var(--band) 0%, var(--band-deep) 100%) fill 0 / 0 / 0 100vmax;
 
-.row-top {
-    align-items: flex-start;
-}
+    h1 {
+        margin: 0 0 0.75rem;
+    }
 
-.row-spread {
-    justify-content: space-between;
-}
+    .accent {
+        color: var(--on-band-accent);
+    }
 
-.row-even {
-    justify-content: space-evenly;
-}
+    p {
+        max-width: 60ch;
+        margin: 0;
+    }
 
-@media (max-width: 768px) {
-    .row-collapse {
-        flex-direction: column;
-        align-items: center;
+    .profile-pic {
+        border-color: var(--on-band);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
     }
 }
 
-.col {
+.roles {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    justify-items: center;
-    align-items: center;
-    gap: 1rem;
-    width: 100%;
-    flex: 1;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    color: var(--on-band-muted);
+    font-size: 0.95rem;
+
+    i {
+        color: var(--on-band-accent);
+        margin-right: 0.4rem;
+    }
 }
 
-.col-left {
-    align-items: flex-start;
+// Home page: posts on the wide side, research on the narrow side.
+.home-columns {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+
+    a {
+        font-size: 0.9rem;
+        text-decoration: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+        padding: 1.75rem 0 2rem;
+
+        .profile-pic {
+            width: 104px;
+            height: 104px;
+        }
+    }
+
+    .home-columns {
+        grid-template-columns: 1fr;
+    }
 }

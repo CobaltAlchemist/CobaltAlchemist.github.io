@@ -10,6 +10,7 @@
             }
         </script>
         <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+        <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
         {% seo %}
         {% include font.html %}
         {% include katex.html %}
@@ -17,15 +18,20 @@
         {% include fontawesome.html %}
     </head>
     <body>
+        {% assign parts = page.url | split: '/' %}{% assign section = parts[1] %}
+        {% if page.layout == 'post' %}{% assign section = 'posts' %}{% endif %}
+        {% if page.layout == 'paper' %}{% assign section = 'papers' %}{% endif %}
         <header>
-            <h4><a href="/">{{ site.title }}</a></h4>
+            <a class="brand" href="/" aria-label="{{ site.title }}">
+                <span class="brand-element" aria-hidden="true"><span class="brand-number">27</span>{{ site.title | slice: 0, 2 }}</span><span aria-hidden="true">{{ site.title | slice: 2, 100 }}</span>
+            </a>
             <nav>
                 <ul>
-                    <li><a href="/">Home</a></li>
-                    <li><a href="/posts">Posts</a></li>
-                    <li><a href="/papers">Papers</a></li>
-                    <li><a href="/cv">Curriculum Vitae</a></li>
-                    <li><a href="mailto:sengerpub@gmail.com">Contact Me</a></li>
+                    <li><a href="/" {% if page.url == '/' %}class="active"{% endif %}>Home</a></li>
+                    <li><a href="/posts" {% if section == 'posts' %}class="active"{% endif %}>Posts</a></li>
+                    <li><a href="/papers" {% if section == 'papers' %}class="active"{% endif %}>Papers</a></li>
+                    <li><a href="/cv" {% if section == 'cv' %}class="active"{% endif %}>CV</a></li>
+                    <li><a href="mailto:sengerpub@gmail.com">Contact</a></li>
                     <li><button type="button" class="theme-toggle" aria-label="Toggle theme"></button></li>
                 </ul>
             </nav>

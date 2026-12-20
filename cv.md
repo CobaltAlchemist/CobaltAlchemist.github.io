@@ -1,5 +1,6 @@
 ---
 layout: subpage
+prose: true
 title: Curriculum Vitae
 ---
 
@@ -38,14 +39,14 @@ Technical Skills: Software Engineering, Graphics, Machine Learning, Computer Vis
 ## Experience
 
 ### Software Engineer
-Amazon | Minneapolis, MN | Aug 2022 – Present
+Amazon | Minneapolis, MN | Aug 2022 – Apr 2026
 - Developed systems supporting international logistics
 - Applied ML techniques for anomaly detection
 - Maintained tier-1 service availability
 - Designed and orchestrated a data conversion
 
 ### Research Assistant
-University of Minnesota | Minneapolis, MN | Aug 2022 – Present
+University of Minnesota | Minneapolis, MN | Aug 2022 – Apr 2026
 - Optimized correlation-based enhancement algorithms (700x performance increase)
 - Developed software tools for holography research
 - Investigated instance segmentation for holography

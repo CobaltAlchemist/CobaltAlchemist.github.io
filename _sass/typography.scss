@@ -1,27 +1,40 @@
 body {
   font-family: $body-font;
   font-weight: 400;
+  line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5 {
   font-family: $heading-font;
   font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 html {font-size: 100%;} /* 16px */
 
 // Headings scale with the viewport, from phone size up to the desktop size.
-h1 {font-size: clamp(2.25rem, calc(1.5rem + 3.5vw), 4.210rem);}
+h1 {font-size: clamp(2rem, calc(1.5rem + 2vw), 2.75rem);}
 
-h2 {font-size: clamp(1.875rem, calc(1.3rem + 2.6vw), 3.158rem);}
+h2 {font-size: clamp(1.5rem, calc(1.25rem + 1vw), 1.875rem);}
 
-h3 {font-size: clamp(1.5rem, calc(1.1rem + 1.8vw), 2.369rem);}
+h3 {font-size: clamp(1.2rem, calc(1.1rem + 0.5vw), 1.4rem);}
 
-h4 {font-size: clamp(1.25rem, calc(1rem + 1vw), 1.777rem);}
+h4 {font-size: 1.125rem;}
 
-h5 {font-size: 1.333rem; /* 21.28px */}
+h5 {font-size: 1rem;}
 
 small {font-size: 0.750rem; /* 12px */}
+
+// Small uppercase label used above sections.
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
 
 code {
   font-size: 0.9em;
@@ -31,27 +44,26 @@ code {
 
 // Inline code
 :not(pre) > code {
-  background: var(--background-100);
-  border: 1px solid var(--background-200);
+  background: var(--surface-raised);
   border-radius: 0.25rem;
   padding: 0.1em 0.35em;
 }
 
 // Code blocks
 pre {
-  background: var(--background-100);
-  border: 1px solid var(--background-200);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-left: 3px solid var(--primary);
   border-radius: 0.5rem;
   padding: 0.75rem 1rem;
-  margin: 1rem 0;
+  margin: 1.25rem 0;
   overflow-x: auto;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 table {
   border-collapse: collapse;
-  margin: 1rem 0;
+  margin: 1.25rem 0;
   display: block;
   max-width: 100%;
   overflow-x: auto;
@@ -60,7 +72,8 @@ table {
 
 th, td {
   padding: 0.4rem 1rem;
-  border-bottom: 1px solid var(--background-200);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
 }
 
 th {
@@ -68,7 +81,7 @@ th {
 }
 
 tbody tr:hover {
-  background: var(--background-100);
+  background: var(--surface);
 }
 
 td {

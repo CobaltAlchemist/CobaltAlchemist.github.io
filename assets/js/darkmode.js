@@ -14,21 +14,25 @@ const rotation = {
     "system": "dark"
 }
 const icon = {
-    "dark": "🌙",
-    "light": "☀️",
-    "system": "🌐"
+    "dark": "fa-solid fa-moon",
+    "light": "fa-solid fa-sun",
+    "system": "fa-solid fa-circle-half-stroke"
 }
 document.addEventListener("DOMContentLoaded", () => {
     const themeToggle = document.querySelector(".theme-toggle");
     if (themeToggle) {
+        const showTheme = (name) => {
+            themeToggle.innerHTML = '<i class="' + icon[name] + '"></i>';
+            themeToggle.title = "Theme: " + name;
+        };
         themeToggle.addEventListener("click", () => {
             const current = localStorage.getItem("theme") || "system";
             const next = rotation[current];
             const newTheme = next === "system" ? (systemPrefersDark ? "dark" : "light") : next;
             document.documentElement.setAttribute("data-theme", newTheme);
             localStorage.setItem("theme", next);
-            themeToggle.textContent = icon[next];
+            showTheme(next);
         });
-        themeToggle.textContent = icon[savedTheme];
+        showTheme(savedTheme);
     }
 });
