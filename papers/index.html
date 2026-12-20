@@ -6,7 +6,7 @@ title: Research Papers
 	{% assign papers = site.papers | sort: 'date' | reverse %}
 	{% for paper in papers %}
 	<a href="{{ paper.url }}" class="card paper-row">
-		<img class="paper-image" src="/assets/images/papers/{{ paper.image }}" alt="">
+		<img class="paper-image" src="{{ paper.image }}" alt="">
 		<div class="paper-body">
 			{% if paper.venue %}<span class="venue">{{ paper.venue }}</span>{% endif %}
 			<h3>{{ paper.title }}</h3>

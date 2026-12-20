@@ -7,3 +7,19 @@ layout: default
 
   {{ content }}
 </article>
+
+<nav class="post-nav" aria-label="More posts">
+  {% if page.previous %}
+  <a class="card post-nav-link" href="{{ page.previous.url }}">
+    <span class="post-nav-label">&larr; Older</span>
+    <span class="post-nav-title">{{ page.previous.title }}</span>
+  </a>
+  {% else %}<span></span>{% endif %}
+  {% if page.next %}
+  <a class="card post-nav-link post-nav-next" href="{{ page.next.url }}">
+    <span class="post-nav-label">Newer &rarr;</span>
+    <span class="post-nav-title">{{ page.next.title }}</span>
+  </a>
+  {% endif %}
+</nav>
+<p class="post-nav-all"><a href="/posts">&larr; All posts</a></p>
