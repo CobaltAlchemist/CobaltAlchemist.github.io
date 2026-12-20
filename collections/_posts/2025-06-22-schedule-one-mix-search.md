@@ -31,10 +31,10 @@ SearchOutput(evaluatedStates=636348, maxDepthReached=8, searchTime=1006ms, state
 ### Making it fast
 BFS itself is the easy part. Almost all the work went into keeping the hot path cheap:
 
-- **One cache line per state.** The core `RecipeState` is exactly 64 bytes and 64-byte aligned, with the ingredients stored inline and the active effects packed into a bitmask. Copying and hashing a state is about as cheap as it gets.
-- **Skipping duplicate states.** Different ingredient orders often land on the same set of effects. A visited set keyed on the effect mask lets the search skip states it has effectively already seen.
-- **Parallel frontier expansion.** The search is parallelized with OpenMP. Each thread expands its slice of the current frontier into a local buffer, then periodically merges into the shared next frontier and updates the shared best-so-far.
-- **No data loading at runtime.** Ingredients, effects, and the transformation table are compiled into the binary as `constexpr` tables, so every lookup on the hot path is just array indexing.
+- Each state fits in one cache line. The core `RecipeState` is exactly 64 bytes and 64-byte aligned, with the ingredients stored inline and the active effects packed into a bitmask. Copying and hashing a state is about as cheap as it gets.
+- Different ingredient orders often land on the same set of effects. A visited set keyed on the effect mask lets the search skip states it has effectively already seen.
+- The search is parallelized with OpenMP. Each thread expands its slice of the current frontier into a local buffer, then periodically merges into the shared next frontier and updates the shared best-so-far.
+- Nothing is loaded at runtime. Ingredients, effects, and the transformation table are compiled into the binary as `constexpr` tables, so every lookup on the hot path is just array indexing.
 
 ### Results
 
