@@ -1,83 +1,150 @@
+// The header is a cobalt band across the full window width. An outset border
+// image paints past the page column without adding scrollable overflow.
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid var(--primary);
-    padding: 0.5rem 0;
-    color: var(--text);
-
-    h1, h2, h3, h4, h5, h6 {
-        margin: 0;
-    }
+    gap: 1rem;
+    padding: 0.75rem 0;
+    color: var(--on-band);
+    border-image: linear-gradient(var(--band), var(--band)) fill 0 / 0 / 0 100vmax;
 
     a {
-        display: inline-block;
         text-decoration: none;
-        padding: 1rem 1.5rem;
         color: inherit;
-        transition: filter 0.2s ease;
         white-space: nowrap;
-
-        &:hover {
-            color: var(--accent);
-        }
     }
+}
+
+// Site name. Its first two letters sit in a cobalt element tile (Co, 27).
+.brand {
+    display: flex;
+    align-items: baseline;
+    font-weight: 700;
+    font-size: 1.2rem;
+
+    &:hover {
+        color: var(--on-band);
+    }
+}
+
+.brand-element {
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+    padding: 0.6rem 0.2rem 0.12rem 0.3rem;
+    margin-right: 0.06rem;
+    border: 1.5px solid var(--on-band-muted);
+    border-radius: 0.3rem;
+}
+
+.brand-number {
+    position: absolute;
+    top: 0.14rem;
+    left: 0.3rem;
+    font-size: 0.5rem;
+    font-weight: 600;
+    color: var(--on-band-accent);
 }
 
 nav {
     ul {
         display: flex;
+        align-items: center;
+        gap: 0.25rem;
         list-style: none;
-        justify-content: space-between;
         margin: 0;
         padding: 0;
     }
 
-    li {
-        flex: 1;
-        text-align: center;
-        font-weight: bold;
-        align-content: center;
+    a {
+        display: block;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.4rem;
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: var(--on-band-muted);
+        transition: color 0.15s, background 0.15s;
+
+        &:hover {
+            color: var(--on-band);
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        &.active {
+            color: var(--on-band);
+            box-shadow: inset 0 -2px 0 var(--on-band);
+            border-radius: 0.4rem 0.4rem 0 0;
+        }
+    }
+
+    .theme-toggle {
+        margin-left: 0.5rem;
+        color: var(--on-band-muted);
+        border-color: rgba(255, 255, 255, 0.35);
+
+        &:hover {
+            color: var(--on-band);
+            border-color: var(--on-band);
+        }
+
+        &:focus-visible {
+            outline-color: var(--on-band);
+        }
     }
 }
 
 footer {
     clear: both;
+    border-top: 1px solid var(--border);
+
     ul {
         display: flex;
+        flex-wrap: wrap;
         list-style: none;
-        padding: 1rem 1rem;
-        margin: 1rem 0;
-        border-top: 2px solid var(--primary);
-        gap: 2rem;
+        padding: 1.25rem 0;
+        margin: 0;
+        gap: 1.5rem;
     }
+
     a {
-        font-size: 1.2rem;
-        color: var(--text);
+        color: var(--muted);
         text-decoration: none;
-        transition: color 0.3s ease, transform 0.2s ease;
-        font-weight: 500;
-    
-        &:visited {
-            color: var(--text);
-        }
-    
+        font-size: 0.95rem;
+        transition: color 0.2s ease;
+
         &:hover {
-            text-decoration: underline;
-            color: var(--accent);
+            color: var(--link);
         }
-    
-        i { 
-            margin-right: 0.5rem; // Adds space between icon and text 
-            font-size: 1.5rem;
+
+        i {
+            margin-right: 0.5rem;
+            font-size: 1.1rem;
         }
     }
 }
 
-// Between the mobile breakpoint and full desktop width, tighten the nav
-// links so the header fits without scrolling sideways.
-@media (min-width: 769px) and (max-width: 1100px) {
-    header a {
-        padding: 1rem 0.75rem;
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        width: 100%;
+
+        ul {
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0;
+        }
+
+        a {
+            padding: 0.5rem 0.45rem;
+        }
+
+        .theme-toggle {
+            margin-left: 0;
+        }
     }
 }

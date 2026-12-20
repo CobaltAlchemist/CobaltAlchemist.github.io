@@ -2,56 +2,51 @@
 layout: default
 title: Corey Senger
 ---
-<div class="col">
-	<div class="row row-collapse">
-		<img src="/assets/images/corey.png" alt="Corey Senger" class="profile-pic">
-		<div class="col col-left">
-			<div>
-				<div>
-					<h2>Hey there, I'm Corey</h2>
-				</div>
-				<div class="row row-left">
-					<p><i class="fa-solid fa-briefcase"></i> Software Engineer at Amazon</p>
-					<p><i class="fa-solid fa-user-graduate"></i> PhD Student at University of Minnesota</p>
-				</div>
-			</div>
-			<p>
-				Software and Machine Learning Engineer with a passion for AI-driven systems, robotics, and computational imaging.
-				My work spans transportation automation at Amazon and holography research for my PhD at the University of Minnesota, where I focus on machine learning, computer vision, and high-performance computing.
-				I enjoy building and optimizing intelligent systems, whether it's for large-scale logistics, holographic reconstruction, or personal research projects.
-			</p>
-		</div>
+<section class="hero">
+	<img src="/assets/images/corey.png" alt="Corey Senger" class="profile-pic">
+	<div>
+		<h1>Hey there, I'm <span class="accent">Corey</span></h1>
+		<ul class="roles">
+			<li><i class="fa-solid fa-user-graduate"></i>PhD Student at University of Minnesota</li>
+			<li><i class="fa-solid fa-briefcase"></i>Former Software Engineer at Amazon</li>
+		</ul>
+		<p>
+			Software and Machine Learning Engineer with a passion for AI-driven systems, robotics, and computational imaging.
+			My work spans holography research for my PhD at the University of Minnesota, where I focus on machine learning, computer vision, and high-performance computing, and transportation automation during my time as an engineer at Amazon.
+			I enjoy building and optimizing intelligent systems, whether it's for large-scale logistics, holographic reconstruction, or personal research projects.
+		</p>
 	</div>
-	<div class="row row-even row-top row-collapse">
-		<div class="col">
-			<h3>Recent Activity</h3>
-			<div class="cards cards-grid">
-				{% for post in site.posts limit:3 %}
-				<a class="card post-card" href="{{ post.url }}">
-					<div class="col">
-						<h4>{{ post.title }}</h4>
-						<span>{{ post.date | date_to_string }}</span>
-					</div>
-				</a>
-				{% endfor %}
-			</div>
+</section>
+
+<div class="home-columns">
+	<section>
+		<div class="section-head">
+			<h2 class="eyebrow">Recent posts</h2>
+			<a href="/posts">All posts &rarr;</a>
 		</div>
-	
-		<div class="col">
-			<h3>Recent Papers</h3>
-			<div class="cards cards-grid">
-				{% assign paper = site.papers | sort: 'date' | last %}
-				<a href="{{ paper.url }}" class="card paper-card">
-					<img src="{{ paper.publisher-icon }}" alt="Publisher Logo" class="publisher-logo">
-					<div class="col">
-						<div class="paper-body">
-							<img src="/assets/images/papers/{{ paper.image }}" alt="{{ paper.title }}">
-							<h4>{{ paper.title }}</h4>
-							<p>{{ paper.date | date_to_string }}</p>
-						</div>
-					</div>
-				</a>
-			</div>
+		<div class="post-list">
+			{% for post in site.posts limit:3 %}
+			<a class="card post-row post-row-compact" href="{{ post.url }}">
+				<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
+				<h3>{{ post.title }}</h3>
+			</a>
+			{% endfor %}
 		</div>
-	</div>
+	</section>
+
+	<section>
+		<div class="section-head">
+			<h2 class="eyebrow">Latest paper</h2>
+			<a href="/papers">All papers &rarr;</a>
+		</div>
+		{% assign paper = site.papers | sort: 'date' | last %}
+		<a href="{{ paper.url }}" class="card paper-row paper-row-stacked">
+			<img class="paper-image" src="/assets/images/papers/{{ paper.image }}" alt="">
+			<div class="paper-body">
+				{% if paper.venue %}<span class="venue">{{ paper.venue }}</span>{% endif %}
+				<h3>{{ paper.title }}</h3>
+				<p>{{ paper.date | date: "%B %Y" }}</p>
+			</div>
+		</a>
+	</section>
 </div>

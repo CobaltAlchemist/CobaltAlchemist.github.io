@@ -2,17 +2,17 @@
 layout: subpage
 title: Research Papers
 ---
-	<div class="cards cards-grid">
-		{% for paper in site.papers %}
-		<a href="{{ paper.url }}" class="card paper-card">
-			<img src="{{ paper.publisher-icon }}" alt="Publisher Logo" class="publisher-logo">
-			<div class="col">
-				<div class="paper-body">
-					<img src="/assets/images/papers/{{ paper.image }}" alt="{{ paper.title }}">
-					<h4>{{ paper.title }}</h4>
-					<p>{{ paper.date | date_to_string }}</p>
-				</div>
-			</div>
-		</a>
-		{% endfor %}
-	</div>
+<div class="paper-list">
+	{% assign papers = site.papers | sort: 'date' | reverse %}
+	{% for paper in papers %}
+	<a href="{{ paper.url }}" class="card paper-row">
+		<img class="paper-image" src="/assets/images/papers/{{ paper.image }}" alt="">
+		<div class="paper-body">
+			{% if paper.venue %}<span class="venue">{{ paper.venue }}</span>{% endif %}
+			<h3>{{ paper.title }}</h3>
+			<p>{{ paper.date | date: "%B %Y" }}</p>
+			{% if paper.citation %}<p>{{ paper.citation }}</p>{% endif %}
+		</div>
+	</a>
+	{% endfor %}
+</div>
