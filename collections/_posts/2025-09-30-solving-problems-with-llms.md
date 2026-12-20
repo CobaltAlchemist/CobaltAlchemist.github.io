@@ -68,10 +68,10 @@ To check that the advocates could actually argue, I gave them the obvious test c
 
 This transcript is a good demo, warts and all, because it shows several of the problems I talk about below:
 
-- **The prosecution forgets which side it's on.** It opens by arguing "on behalf of the defense", even though the defense is the other side.
-- **The prosecution concedes the key point.** It grants that burgers in buns count as sandwiches, and the judge's ruling is built almost entirely on that concession.
-- **Both sides cite the same shaky fact.** Each leans on the USDA having "at times" classified hotdogs as sandwiches, and neither checks it. Two advocates with shared evidence will happily share a hallucination too.
-- **You can see the seam in the verdict.** "I find in favor of Sandwich because The court finds…" is my template stitching the judge's structured `decision` and `consideration` fields together.
+- The prosecution forgets which side it's on. It opens by arguing "on behalf of the defense", even though the defense is the other side.
+- The prosecution also concedes the key point. It grants that burgers in buns count as sandwiches, and the judge's ruling is built almost entirely on that concession.
+- Both sides lean on the USDA having "at times" classified hotdogs as sandwiches, and neither checks it. Two advocates with shared evidence will happily share a hallucination too.
+- You can see the seam in the verdict. "I find in favor of Sandwich because The court finds…" is my template stitching the judge's structured `decision` and `consideration` fields together.
 
 ### Implementation notes
 The pieces that ended up mattering:
@@ -87,9 +87,9 @@ If you build something like this, the two things that make or break it are keepi
 The first hurdle was learning [pydantic-ai](https://ai.pydantic.dev/) well enough to model the roles cleanly. After that, almost all the effort went into tuning the judge. Too "helpful" and it agrees with whoever spoke last. Too strict and it punishes arguments that are merely incomplete. Context size was the other balancing act: each side needs enough evidence and history to stay coherent, but the prompt can't grow forever.
 
 What helped:
-- **For an agreeable judge:** make it compare specific claims against the evidence, and require it to name the criterion that decided the case.
-- **For an overly strict judge:** either allow "insufficient evidence" as a valid verdict, or tell it to pick the least-bad argument.
-- **For context bloat:** summarize each round and carry forward only the summary and the strongest claims, not the full transcript.
+- When the judge was too agreeable, I made it compare specific claims against the evidence and name the criterion that decided the case.
+- When it was too strict, I either allowed "insufficient evidence" as a valid verdict or told it to pick the least-bad argument.
+- To keep the context from bloating, I summarized each round and carried forward only the summary and the strongest claims, not the full transcript.
 
 ### What I found
 This is all qualitative, but the debate format consistently produced stronger counterarguments than asking a single model. The hotdog question reliably triggered definitional fights, analogies, and edge cases, and both sides argued hard even when their stance felt unnatural.
@@ -100,12 +100,12 @@ What worked:
 - Giving a model a role to play really does cut down the "be nice" reflex. An advocate will happily tear into an argument if that's its job.
 
 Where it broke down:
-- **Style over substance.** A confident, well-written argument can win without better evidence.
-- **Debate as theater.** Advocates can optimize for rhetorical points rather than getting it right.
-- **Role confusion.** Advocates can lose track of which side they're on, like the prosecution above.
-- **Conceding the frame.** One side accepts the other's definitions early and then argues inside them, which mostly decides the outcome.
-- **Shared mistakes.** Shared evidence makes things fair, but if the evidence (or a model's "background knowledge") is wrong, both sides inherit the same error and the judge has no reason to catch it.
-- **Judge drift.** Unless the rubric is pinned down, the judge can quietly change how it scores from one round to the next.
+- A confident, well-written argument can win without better evidence.
+- Advocates can optimize for rhetorical points rather than getting it right.
+- Advocates can lose track of which side they're on, like the prosecution above.
+- One side can accept the other's definitions early and then argue inside them, which mostly decides the outcome.
+- Shared evidence makes things fair, but if the evidence (or a model's "background knowledge") is wrong, both sides inherit the same error and the judge has no reason to catch it.
+- Unless the rubric is pinned down, the judge can quietly change how it scores from one round to the next.
 
 ### Running it
 There's no CLI. The repo is the library I used for experimenting. To try it you'll need a `.env` file with your provider API keys and the Python dependencies from the `README.md`.

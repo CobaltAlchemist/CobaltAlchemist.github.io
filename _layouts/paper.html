@@ -1,20 +1,58 @@
 ---
 layout: default
 ---
-<script>
-  function copyBibtex(text) {
-    navigator.clipboard.writeText(text).then(() => alert("Copied to clipboard!"));
-  }
-</script>
-<article class="prose">
-<h1 class="page-title">{{ page.title }}</h1>
-<p class="meta">
-  {{ page.date | date_to_string }}
-  {% if page.preprint %}<a href="{{ page.preprint }}">Preprint</a>{% endif %}
-  {% if page.print %}<a href="{{ page.print }}">Print</a>{% endif %}
-  {% if page.code %}<a href="{{ page.code }}">Code</a>{% endif %}
-  {% if page.bibtex %}<a href="#" onclick="copyBibtex('{{page.bibtex | strip_newlines | escape}}'); return false;">Bibtex</a>{% endif %}
-</p>
+<article class="prose paper">
+  {% if page.venue %}<p class="venue">{{ page.venue }}</p>{% endif %}
+  <h1 class="page-title">{{ page.title }}</h1>
+  <p class="meta">
+    {% if page.authors %}{{ page.authors }} &middot; {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %Y" }}</time>{% if page.license %} &middot; {{ page.license }}{% endif %}
+  </p>
 
-{{ content }}
+  <p class="paper-links">
+    {% if page.print %}<a class="button button-primary" href="{{ page.print }}"><i class="fa-solid fa-file-lines"></i>Read the paper</a>{% endif %}
+    {% if page.preprint %}<a class="button" href="{{ page.preprint }}"><i class="fa-solid fa-file"></i>Preprint</a>{% endif %}
+    {% if page.code %}<a class="button" href="{{ page.code }}"><i class="fa-brands fa-github"></i>Code</a>{% endif %}
+    {% if page.bibtex %}<a class="button" href="#cite"><i class="fa-solid fa-quote-right"></i>Cite</a>{% endif %}
+  </p>
+
+  {% if page.image %}
+  <figure class="post-figure">
+    <img src="{{ page.image }}" alt="">
+    {% if page.image-caption %}<figcaption>{{ page.image-caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  {{ content }}
+
+  {% if page.abstract %}
+  <h2>Abstract</h2>
+  <p>{{ page.abstract }}</p>
+  {% endif %}
+
+  {% if page.citation or page.bibtex %}
+  <h2 id="cite">Cite</h2>
+  {% if page.citation %}<p>{{ page.citation }}</p>{% endif %}
+  {% if page.bibtex %}
+  <details class="bibtex">
+    <summary>BibTeX</summary>
+    <button type="button" class="button button-small" data-copy="bibtex-source">Copy</button>
+    <pre id="bibtex-source">{{ page.bibtex | strip | escape }}</pre>
+  </details>
+  {% endif %}
+  {% endif %}
 </article>
+
+<p class="post-nav-all"><a href="/papers">&larr; All papers</a></p>
+
+<script>
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const text = document.getElementById(button.dataset.copy).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const label = button.textContent;
+        button.textContent = "Copied";
+        setTimeout(() => { button.textContent = label; }, 1500);
+      });
+    });
+  });
+</script>

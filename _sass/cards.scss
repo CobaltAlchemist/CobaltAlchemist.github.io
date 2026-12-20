@@ -224,3 +224,98 @@
         margin-top: 1.5rem;
     }
 }
+
+// Buttons (paper links, copy)
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+
+    &:hover {
+        border-color: var(--primary);
+        color: var(--link);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 3px;
+    }
+}
+
+body a.button {
+    color: var(--text);
+
+    &:hover {
+        color: var(--link);
+    }
+}
+
+body a.button-primary {
+    background: var(--band);
+    border-color: var(--band);
+    color: var(--on-band);
+
+    &:hover {
+        background: var(--band-deep);
+        border-color: var(--band-deep);
+        color: var(--on-band);
+    }
+}
+
+.button-small {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.85rem;
+}
+
+// Paper page
+.paper {
+    .venue {
+        margin: 0 0 0.5rem;
+    }
+
+    // Keep the lead figure from filling the whole first screen.
+    > .post-figure img {
+        max-height: 340px;
+        object-fit: cover;
+    }
+
+    .paper-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 1.25rem 0 1.75rem;
+    }
+}
+
+.bibtex {
+    position: relative;
+
+    summary {
+        cursor: pointer;
+        font-weight: 500;
+        color: var(--link);
+    }
+
+    .button {
+        position: absolute;
+        top: 2.6rem;
+        right: 0.6rem;
+    }
+
+    pre {
+        font-size: 0.85rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+}
