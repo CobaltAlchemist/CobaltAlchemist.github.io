@@ -1,25 +1,82 @@
-@import url('https://fonts.googleapis.com/css?family=Inter:700|Inter:400');
-
 body {
-  font-family: 'Inter';
+  font-family: $body-font;
   font-weight: 400;
 }
 
 h1, h2, h3, h4, h5 {
-  font-family: 'Inter';
+  font-family: $heading-font;
   font-weight: 700;
 }
 
 html {font-size: 100%;} /* 16px */
 
-h1 {font-size: 4.210rem; /* 67.36px */}
+// Headings scale with the viewport, from phone size up to the desktop size.
+h1 {font-size: clamp(2.25rem, calc(1.5rem + 3.5vw), 4.210rem);}
 
-h2 {font-size: 3.158rem; /* 50.56px */}
+h2 {font-size: clamp(1.875rem, calc(1.3rem + 2.6vw), 3.158rem);}
 
-h3 {font-size: 2.369rem; /* 37.92px */}
+h3 {font-size: clamp(1.5rem, calc(1.1rem + 1.8vw), 2.369rem);}
 
-h4 {font-size: 1.777rem; /* 28.48px */}
+h4 {font-size: clamp(1.25rem, calc(1rem + 1vw), 1.777rem);}
 
 h5 {font-size: 1.333rem; /* 21.28px */}
 
 small {font-size: 0.750rem; /* 12px */}
+
+code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+// Inline code
+:not(pre) > code {
+  background: var(--background-100);
+  border: 1px solid var(--background-200);
+  border-radius: 0.25rem;
+  padding: 0.1em 0.35em;
+}
+
+// Code blocks
+pre {
+  background: var(--background-100);
+  border: 1px solid var(--background-200);
+  border-left: 3px solid var(--primary);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  padding: 0.4rem 1rem;
+  border-bottom: 1px solid var(--background-200);
+}
+
+th {
+  border-bottom: 2px solid var(--primary);
+}
+
+tbody tr:hover {
+  background: var(--background-100);
+}
+
+td {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  th, td {
+    padding: 0.4rem 0.5rem;
+  }
+}

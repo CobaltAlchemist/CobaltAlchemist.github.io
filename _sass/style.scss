@@ -24,6 +24,11 @@ body {
 }
 
 .theme-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-family: inherit;
     user-select: none;
     margin: 0 1rem;
     font-size: 1.5em;
@@ -40,6 +45,12 @@ body {
 
     &:active {
         transform: scale(0.9);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+        border-radius: 4px;
     }
 }
 

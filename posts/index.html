@@ -2,12 +2,12 @@
 layout: subpage
 title: Posts
 ---
-	<ul class="cards">
+	<div class="cards col">
 		{% for post in site.posts %}
 		<a class="card post-card" href="{{ post.url }}">
 			<div class="row">
-				<div class="col" style="flex: 2;">
-					<h4>{{ post.title }}</h6>
+				<div class="col" style="flex: 1;">
+					<h4>{{ post.title }}</h4>
 					<span>{{ post.date | date_to_string }}</span>
 				</div>
 				<div class="card-extension" style="flex: 4;">
@@ -16,4 +16,4 @@ title: Posts
 			</div>
 		</a>
 		{% endfor %}
-	</ul>
+	</div>

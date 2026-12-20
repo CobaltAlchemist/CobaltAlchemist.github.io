@@ -73,3 +73,11 @@ footer {
         }
     }
 }
+
+// Between the mobile breakpoint and full desktop width, tighten the nav
+// links so the header fits without scrolling sideways.
+@media (min-width: 769px) and (max-width: 1100px) {
+    header a {
+        padding: 1rem 0.75rem;
+    }
+}

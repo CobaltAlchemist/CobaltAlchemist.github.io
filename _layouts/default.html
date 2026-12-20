@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <script>
             const themeTemp = localStorage.getItem('theme') || 'system';
             if (themeTemp && themeTemp === 'dark' || themeTemp === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -8,8 +10,7 @@
             }
         </script>
         <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-        <title>{{ page.title }}</title>
-        <!-- link to main stylesheet -->
+        {% seo %}
         {% include font.html %}
         {% include katex.html %}
         {% include analytics.html %}
@@ -25,7 +26,7 @@
                     <li><a href="/papers">Papers</a></li>
                     <li><a href="/cv">Curriculum Vitae</a></li>
                     <li><a href="mailto:sengerpub@gmail.com">Contact Me</a></li>
-                    <li><div class="theme-toggle" aria-label="Toggle Theme"></div></li>
+                    <li><button type="button" class="theme-toggle" aria-label="Toggle theme"></button></li>
                 </ul>
             </nav>
         </header>
@@ -43,6 +44,6 @@
                 {% endfor %}
             </ul>
         </footer>
+        <script src="{{ '/assets/js/darkmode.js' | relative_url }}"></script>
     </body>
-    <script src="{{ '/assets/js/darkmode.js' | relative_url }}"></script>
 </html>
